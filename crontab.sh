@@ -38,7 +38,7 @@ workflow_scenario_ss2=scenarios/3denvar_OIE120km_WarmStart_VarBC_ss22_cron.yaml
 workflow_scenario2_ss2=scenarios/3dhybrid_OIE120km_WarmStart_ss22_cron.yaml
 
 # the directory with the graphics scripts
-graphs_dir=/glade/work/jwittig/repos1/mpas-jedi-cron/graphics
+graphs_dir=/glade/work/jwittig/repos1/mpas-jedi-graphics-cron
 # the directory where the workflow results graphs shold be placed
 graphs_out_dir=/glade/derecho/scratch/jwittig/graphs/data/
 
@@ -65,7 +65,6 @@ ss_build_script=make_spack.sh
 # don't run git (-n) for the second build, use the repo set up by the first build
 #05 02 * * 6 ssh derecho "$script_dir/$ss_build_script -d $ss_build_dir -c $ss_oneapi"
 
-
 # start at 11:05 PM and clean up log files
 05 23 * * 5 ssh $derecho "cd $log_dir && (gunzip mpas-bundle-cron.log.tar.gz ; tar --remove-files -uf mpas-bundle-cron.log.tar mpas-bundle-cron.log.2* ; tar --remove-files -uf mpas-bundle-cron.log.tar git_shas* ; gzip mpas-bundle-cron.log.tar)"
 
@@ -81,9 +80,9 @@ bld_suffix=date +%y_%0m_%0d
 # the build script won't do anything if there have been no changes to the
 # modules used to create mpas-bundle (unless the '-f' parameter is provided).
 # spack-stack1.9.3 build
-05 00 * * 1-5 ssh $derecho "echo $(date) echo $(${bld_suffix}) ${bundle_dir_ss193} 'make 2p'  >> $log_dir/cron.log && cd $bundle_dir_ss193 && git fetch -p >> $log_dir/cron.log ; git status >> $log_dir/cron.log ; git pull >> $log_dir/cron.log" ; ssh $derecho "$script_dir/$build_script -d $bundle_dir_ss193 -b $builds_dir_ss193 -q develop@desched1 -c gnu -p 2 -f -s -a nmmm0015"
+05 00 * * 1-5 ssh $derecho "echo $(date) echo $(${bld_suffix}) ${bundle_dir_ss193} 'make 2p'  >> $log_dir/cron.log && cd $bundle_dir_ss193 && git fetch -p >> $log_dir/cron.log ; git status >> $log_dir/cron.log ; git pull >> $log_dir/cron.log" ; ssh $derecho "$script_dir/$build_script -d $bundle_dir_ss193 -b $builds_dir_ss193 -q develop@desched1 -c gnu -p 2 -s -a nmmm0015"
 # spack-stack2.2 build
-25 00 * * 1-5 ssh $derecho "echo $(date) echo $(${bld_suffix}) ${bundle_dir_ss22} 'make 2p'  >> $log_dir/cron.log && cd $bundle_dir_ss22 && git fetch -p >> $log_dir/cron.log ; git status >> $log_dir/cron.log ; git pull >> $log_dir/cron.log" ; ssh $derecho "$script_dir/$build_script -d $bundle_dir_ss22 -b $builds_dir_ss22 -q develop@desched1 -c gnu -p 2 -f -a nmmm0015"
+25 00 * * 1-5 ssh $derecho "echo $(date) echo $(${bld_suffix}) ${bundle_dir_ss22} 'make 2p'  >> $log_dir/cron.log && cd $bundle_dir_ss22 && git fetch -p >> $log_dir/cron.log ; git status >> $log_dir/cron.log ; git pull >> $log_dir/cron.log" ; ssh $derecho "$script_dir/$build_script -d $bundle_dir_ss22 -b $builds_dir_ss22 -q develop@desched1 -c gnu -p 2 -a nmmm0015"
 
 # start at 12:05 AM on Sat 
 # always build and run ctests, even if no source change from previous run (-f)
