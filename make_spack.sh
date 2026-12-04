@@ -1,6 +1,8 @@
 #!/bin/bash -l
 
 # build spack stack
+umask 0022
+alias git-lfs='/glade/u/apps/derecho/25.10/opt/view/bin/git-lfs'
 
 declare -r timestamp="$(date +%F-%H-%M)"
 #declare -r timestamp="$(date +%F-%H)"
@@ -168,7 +170,7 @@ main()
   #log "spack install &> log.install &"
   #spack install &> log.install &
   log "running qsub ${script_repo_dir}/spack-install.pbs.sh"
-  qsub ${script_repo_dir}/spack-install.pbs.sh
+  qsub -V ${script_repo_dir}/spack-install.pbs.sh
 
     # 7. spack module lmod refresh 2>&1 tee log.mod-refresh
     # 8. spack stack setup-meta-modules 2>&1 | tee log.meta-modules
