@@ -5,9 +5,32 @@ tr:nth-child(even) { background-color: #dddddd; } </style> </head>
         <title> Weekly Cycling Test Notes </title>
 <body>
     <h2>Notes for various cycling runs</h2>
+    <h3>Miscellaneous runs</h3>
+    <li> 
+       <a href="https://www2.mmm.ucar.edu/projects/mpas-jedi/weekly-cycling/#2026-11-29-3dhybrid-old-graphs"> 2026-11-29-3dhybrid-old-graphs </a>
+       uses the old graphing code from the graphing directory of the mpas-jedi repository.
+       <br>Compare the graphs to those found in 
+       <a href="https://www2.mmm.ucar.edu/projects/mpas-jedi/weekly-cycling/#2026-11-29-3dhybrid"> 2026-11-29-3dhybrid </a>
+       to see the changes from using the new graphing code. They are minimal.
+    </li>
+    <h3>Obs container runs</h3>
+    <li> Runs dated 2026-08-30, 2026-09-06 and 2026-09-13 all used the same executable, built on 2026-08-29 </li>
+    <ol>
+        <li> 2026-09-13 runs used the default obs container, with I/O pool size of 4 </li>
+        <li> 2026-09-06 runs used the default obs container, with I/O pool size of 1. The results matched the runs with an I/O pool size of 4. </li>
+        <li> 2026-08-30 runs used the OSDF obs container, with I/O pool size of 1. The results matched the runs with the default obs container</li>
+
+    </ol>
+
     <h3>Spack-stack (SS) version comparisons</h3>
 
     <ol>
+    <li> To compare SS 1.9.3 with SS 2.2, see 
+          <a href="https://www2.mmm.ucar.edu/projects/mpas-jedi/weekly-cycling/#2026-11-20-3dhybrid-ss2.2"> 2026-11-20-3dhybrid-ss2.2 </a>
+          and
+          <a href="https://www2.mmm.ucar.edu/projects/mpas-jedi/weekly-cycling/#2026-11-19-3denvar-ss2.2"> 2026-11-19-3denvar-ss2.2 </a>
+          These differences include some changes to the mpas-bundle codes.
+    </li>
     <li>To compare SS 1.8.0 with SS 1.6.0 click the Graphs vs Previous for the 2025-04-14 entry.
     <strong>2025-04-14</strong> run uses SS 1.8.0, <strong>2025-04-13</strong> uses SS 1.6.0 </li>
     <ul>
