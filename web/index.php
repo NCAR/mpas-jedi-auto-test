@@ -1,8 +1,11 @@
 <?php
+
+$year = htmlspecialchars($_GET["year"]);
+
 // return an array holdng subdirectory names of the provided directory.
 // element 0 is the "baseline" directory name
 // element 1 is the "previous" directory name
-function get_subdirs($top_dir)
+function get_subdirs(string $top_dir)
 {
   if ( ! is_dir($top_dir)) {
     return array("", "");
@@ -24,10 +27,17 @@ function get_subdirs($top_dir)
   return $return_array;
 }
 
-function build_date_table()
+function build_date_table(string $year)
 {
   // set the path to the images
-  $web_path = "/projects/mpas-jedi/weekly-cycling/cylc_graphs";
+  if (empty($year)){
+    $web_path = "/projects/mpas-jedi/weekly-cycling/cylc_graphs";
+  }
+  else {
+    $web_path = "/projects/mpas-jedi/weekly-cycling/cylc_graphs/$year";
+  } 
+
+  //$web_path = "/projects/mpas-jedi/weekly-cycling/cylc_graphs";
   $img_path = "/net/htdocs$web_path";
 
   // grab the directories
@@ -86,6 +96,31 @@ function build_date_table()
     }
   }
 }
+
+function list_years()
+{
+  // set the path to the images
+  $web_root = "/projects/mpas-jedi/weekly-cycling";
+  $web_path = "$web_root/cylc_graphs";
+  $img_path = "/net/htdocs$web_path";
+
+  // grab the directories
+  $img_dirs = array_diff(scandir($img_path,1),array(".",".."));
+
+  // loop thru the directories
+  for ($a=0; $a < count($img_dirs); $a++) {
+    // set the dir
+    $dir = $img_dirs[$a];
+
+    // only use valid dirs
+    if ( (preg_match('/^20[23][0-9]$/', $dir) ) &&
+         (is_dir("$img_path/$dir")) ) {
+      //echo "<a href=web/index.php/?year=$dir ><strong> $dir </strong></a>";
+      echo "<a href=$web_root/index.php/?year=$dir ><strong> $dir </strong></a>";
+    }
+  }
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -125,6 +160,7 @@ function build_date_table()
                   <div class="mb-3">
                     <h2 class="mb-0">Overview</h2>
                     <p>Part of the PANDA-C project, these plots below show data from our weekly cycling test of the MPAS-JEDI software.</p>
+                     <!-- "See previous years:" <?php list_years(); ?> -->
                   </div>
 
                     <div class="">
@@ -150,7 +186,7 @@ function build_date_table()
                     </tr>
                   </thead>
                   <tbody>
-                    <?php build_date_table(); ?>
+                    <?php build_date_table($year); ?>
                   </tbody>
                 </table>
                 <hr />
